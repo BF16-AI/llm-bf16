@@ -1,0 +1,56 @@
+[project]
+name = "llm-bf16"
+version = "0.1.0"
+description = "LLM plugin for models hosted by bf16.ai"
+readme = "README.md"
+authors = [{ name = "BF16 Team", email = "hello@bf16.ai" }]
+license = "Apache-2.0"
+requires-python = ">=3.10"
+keywords = ["llm", "llm-plugin", "bf16.ai", "openai-compatible", "1m-context"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "llm>=0.26",
+    "httpx",
+]
+
+[project.urls]
+Homepage = "https://github.com/BF16-AI/llm-bf16"
+Changelog = "https://github.com/BF16-AI/llm-bf16/releases"
+Issues = "https://github.com/BF16-AI/llm-bf16/issues"
+CI = "https://github.com/BF16-AI/llm-bf16/actions"
+Documentation = "https://bf16.ai/docs"
+
+[project.entry-points.llm]
+bf16 = "llm_bf16"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["llm_bf16"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["llm_bf16", "conftest"]
