@@ -47,24 +47,24 @@ def _model(
 # Bundled snapshot of https://api.bf16.ai/v1/models so the plugin works
 # offline. Run ``llm bf16 refresh`` to pick up catalog changes.
 DEFAULT_MODELS = [
-    _model("bf16/auto", "Smart Router (balanced)", max_output_tokens=65536),
-    _model("bf16/auto:fast", "Smart Router (lowest latency)", max_output_tokens=65536),
-    _model("bf16/auto:coding", "Smart Router (coding)", max_output_tokens=65536),
-    _model("bf16/auto:reasoning", "Smart Router (reasoning)", max_output_tokens=65536),
+    _model("bf16/auto", "Smart Router (balanced)", max_output_tokens=131072),
+    _model("bf16/auto:fast", "Smart Router (lowest latency)", max_output_tokens=131072),
+    _model("bf16/auto:coding", "Smart Router (coding)", max_output_tokens=131072),
+    _model("bf16/auto:reasoning", "Smart Router (reasoning)", max_output_tokens=131072),
     _model(
         "bf16/deepseek-v4.1-flash-1017-exl3-2.5bpw",
-        "DeepSeek V4.1 Flash EXL3 2.5bpw",
+        "DeepSeek V4.1 Flash 1017 EXL3 2.5bpw",
         max_output_tokens=65536,
     ),
     _model(
         "deepseek/deepseek-v4.1-flash-uncensored",
-        "DeepSeek V4.1 Flash Uncensored",
-        max_output_tokens=130000,
+        "DeepSeek V4.1 Flash 1214 Uncensored",
+        max_output_tokens=131072,
     ),
     _model(
         "deepseek/deepseek-v4.1-flash-uncensored-fast",
         "DeepSeek V4.1 Flash Uncensored Fast",
-        max_output_tokens=130000,
+        max_output_tokens=131072,
     ),
     _model("moonshotai/kimi-k3.1-pro-uncensored", "Kimi K3.1 Pro Uncensored"),
     _model("qwen/qwen4-35b-a3b-uncensored", "Qwen4 35B A3B Uncensored"),

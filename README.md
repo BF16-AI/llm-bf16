@@ -37,8 +37,8 @@ All bf16.ai models are available under a `bf16/` prefix. Run `llm models -q bf16
 | `bf16/auto:fast` | Smart router: lowest latency and output cost |
 | `bf16/auto:coding` | Smart router: strongest tool use and code adherence |
 | `bf16/auto:reasoning` | Smart router: reasoning-capable models only |
-| `bf16/deepseek-v4.1-flash-1017-exl3-2.5bpw` | DeepSeek V4.1 Flash, EXL3 2.5bpw build |
-| `bf16/deepseek/deepseek-v4.1-flash-uncensored` | DeepSeek V4.1 Flash |
+| `bf16/deepseek-v4.1-flash-1017-exl3-2.5bpw` | DeepSeek V4.1 Flash 1017, EXL3 2.5bpw build (65K max output) |
+| `bf16/deepseek/deepseek-v4.1-flash-uncensored` | DeepSeek V4.1 Flash 1214 (131K max output, parallel tools) |
 | `bf16/deepseek/deepseek-v4.1-flash-uncensored-fast` | DeepSeek V4.1 Flash, faster serving tier |
 | `bf16/moonshotai/kimi-k3.1-pro-uncensored` | Kimi K3.1 Pro |
 | `bf16/qwen/qwen4-35b-a3b-uncensored` | Qwen4 35B A3B |
