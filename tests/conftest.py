@@ -95,9 +95,11 @@ def user_path(tmpdir):
 
 @pytest.fixture(autouse=True)
 def fake_api(monkeypatch):
+    llm_bf16.clear_manifest_cache()
     api = FakeAPI()
     monkeypatch.setattr(llm_bf16, "API_BASE", api.base_url)
     yield api
+    llm_bf16.clear_manifest_cache()
     api.close()
 
 

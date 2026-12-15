@@ -307,3 +307,81 @@ def test_llm_model_id():
         llm_bf16.llm_model_id("qwen/qwen4-35b-a3b-uncensored")
         == "bf16/qwen/qwen4-35b-a3b-uncensored"
     )
+
+
+def test_refresh_from_cli_manifest_hydrates_future_model(fake_api, user_path):
+    fake_api.add(
+        "GET",
+        "/v1/cli-manifest.json",
+        json_body={
+            "schema_version": 1,
+            "defaults": {"flagship": "acme/future-v9-uncensored"},
+            "aliases": {"future9": "acme/future-v9-uncensored"},
+            "models": [
+                {
+                    "id": "acme/future-v9-uncensored",
+                    "name": "Acme Future V9 Uncensored",
+                    "context_window": 2097152,
+                    "max_output_tokens": 262144,
+                    "pricing_per_million": {
+                        "input": 0.11,
+                        "cached_input": 0.02,
+                        "output": 0.44,
+                    },
+                    "capabilities": {
+                        "vision": True,
+                        "tool_calling": True,
+                        "reasoning": True,
+                        "structured_outputs": True,
+                    },
+                },
+            ],
+            "clients": {"total_count": 49, "slugs": ["future-ide"]},
+        },
+    )
+
+    runner = CliRunner()
+    result = runner.invoke(cli, ["bf16", "refresh"])
+    assert result.exit_code == 0, result.output
+    assert "Added models: bf16/acme/future-v9-uncensored" in result.output
+
+    assert bf16_model_ids() == ["bf16/acme/future-v9-uncensored"]
+    future = llm.get_model("bf16/default")
+    assert future.model_id == "bf16/acme/future-v9-uncensored"
+    assert future.model_name == "acme/future-v9-uncensored"
+    assert future.supports_tools
+    assert future.supports_schema
+    assert "image/png" in future.attachment_types
+
+    via_alias = llm.get_model("bf16/future9")
+    assert via_alias.model_id == "bf16/acme/future-v9-uncensored"
+
+    default_res = runner.invoke(cli, ["bf16", "default"])
+    assert default_res.exit_code == 0, default_res.output
+    assert default_res.output.strip() == "bf16/acme/future-v9-uncensored"
+
+    models_res = runner.invoke(cli, ["bf16", "models"])
+    assert models_res.exit_code == 0, models_res.output
+    assert "max_output_tokens: 262,144" in models_res.output
+    assert "$0.11 in / $0.44 out" in models_res.output
+
+
+def test_fetch_cli_manifest_caches_and_falls_back_offline(fake_api):
+    fake_api.add(
+        "GET",
+        "/v1/cli-manifest.json",
+        json_body={
+            "schema_version": 1,
+            "defaults": {"flagship": "acme/future-v9-uncensored"},
+            "models": [{"id": "acme/future-v9-uncensored", "name": "Future V9"}],
+        },
+    )
+    first = llm_bf16.fetch_cli_manifest()
+    second = llm_bf16.fetch_cli_manifest()
+    assert first == second
+    assert len(fake_api.requests) == 1
+
+    # Unreachable / failing manifest returns None silently
+    llm_bf16.clear_manifest_cache()
+    assert llm_bf16.fetch_cli_manifest() is None
+    assert llm_bf16.get_default_model() == llm_bf16.DEFAULT_FLAGSHIP_MODEL

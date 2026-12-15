@@ -86,11 +86,12 @@ print(model.prompt("Write a haiku about prompt caching").text())
 ```bash
 llm bf16 models           # list bf16.ai models and their capabilities
 llm bf16 models --json    # the same, as JSON
-llm bf16 refresh          # fetch the latest catalog from https://api.bf16.ai/v1/models
+llm bf16 default          # print the current default flagship model ID
+llm bf16 refresh          # fetch the latest catalog from /v1/cli-manifest.json (fallback /v1/models)
 llm bf16 account          # show the balance and tier for your key
 ```
 
-The plugin ships with a snapshot of the model catalog so it works offline and never makes network calls at start-up. `llm bf16 refresh` downloads the current list from the public `GET /v1/models` endpoint (no key required) and caches it as `bf16_models.json` in LLM's user directory (`dirname "$(llm logs path)"`). Delete that file to return to the bundled list.
+The plugin ships with a snapshot of the model catalog so it works offline and never makes network calls at start-up. `llm bf16 refresh` downloads the live manifest from `GET /v1/cli-manifest.json` (with automatic fallback to `GET /v1/models`, no key required) and caches it as `bf16_models.json` in LLM's user directory (`dirname "$(llm logs path)"`). Delete that file to return to the bundled list.
 
 ## Development
 
