@@ -15,7 +15,6 @@ EXPECTED_MODEL_IDS = [
     "bf16/auto:fast",
     "bf16/auto:coding",
     "bf16/auto:reasoning",
-    "bf16/deepseek-v4.1-flash-1017-exl3-2.5bpw",
     "bf16/deepseek/deepseek-v4.1-flash-uncensored",
     "bf16/deepseek/deepseek-v4.1-flash-uncensored-fast",
     "bf16/moonshotai/kimi-k3.1-pro-uncensored",
