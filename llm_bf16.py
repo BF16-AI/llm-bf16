@@ -95,6 +95,7 @@ DEFAULT_MODELS = [
     _model("qwen/qwen4-35b-a3b-uncensored", "Qwen4 35B A3B Uncensored"),
     _model("zai-org/glm-5.3-flash-uncensored", "GLM 5.3 Flash Uncensored"),
     _model("zai-org/glm-5.3-uncensored", "GLM 5.3 Uncensored", vision=False),
+    _model("zai-org/glm-5.4-uncensored", "GLM-5.4 (Uncensored)"),
 ]
 
 
