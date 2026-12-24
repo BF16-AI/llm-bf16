@@ -21,6 +21,7 @@ EXPECTED_MODEL_IDS = [
     "bf16/qwen/qwen4-35b-a3b-uncensored",
     "bf16/zai-org/glm-5.3-flash-uncensored",
     "bf16/zai-org/glm-5.3-uncensored",
+    "bf16/zai-org/glm-5.4-uncensored",
 ]
 
 

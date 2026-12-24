@@ -1,6 +1,6 @@
 [project]
 name = "llm-bf16"
-version = "0.2.0"
+version = "0.2.1"
 description = "LLM plugin for models hosted by bf16.ai"
 readme = "README.md"
 authors = [{ name = "BF16 Team", email = "hello@bf16.ai" }]

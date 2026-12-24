@@ -43,6 +43,7 @@ All bf16.ai models are available under a `bf16/` prefix. Run `llm models -q bf16
 | `bf16/qwen/qwen4-35b-a3b-uncensored` | Qwen4 35B A3B |
 | `bf16/zai-org/glm-5.3-flash-uncensored` | GLM 5.3 Flash |
 | `bf16/zai-org/glm-5.3-uncensored` | GLM 5.3 (text only, no image input) |
+| `bf16/zai-org/glm-5.4-uncensored` | GLM-5.4 (slower output than GLM-5.3, `$2.00/$4.40`) |
 
 Every model has a 1M-token context window and supports streaming, tools, schemas and reasoning. All models except `glm-5.3-uncensored` accept image attachments. See [bf16.ai/models](https://bf16.ai/models) and [bf16.ai/pricing](https://bf16.ai/pricing) for current limits and prices.
 
