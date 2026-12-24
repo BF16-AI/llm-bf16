@@ -1,6 +1,5 @@
 # llm-bf16
 
-[![PyPI](https://img.shields.io/pypi/v/llm-bf16.svg)](https://pypi.org/project/llm-bf16/)
 [![Test](https://github.com/BF16-AI/llm-bf16/actions/workflows/test.yml/badge.svg)](https://github.com/BF16-AI/llm-bf16/actions/workflows/test.yml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](https://github.com/BF16-AI/llm-bf16/blob/main/LICENSE)
 
@@ -13,7 +12,7 @@
 Install this plugin in the same environment as LLM:
 
 ```bash
-llm install llm-bf16
+llm install git+https://github.com/BF16-AI/llm-bf16.git
 ```
 
 ## Configuration
